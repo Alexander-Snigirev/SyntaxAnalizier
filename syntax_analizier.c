@@ -5,7 +5,7 @@
 #define BASE 100
 int ch;
 const char* cursor;
-int error_flag = 0; // Flag to track if an error occurred during parsing
+int error_flag = 0; 
 
 void read_ch() {
     ch = *cursor;
@@ -20,14 +20,14 @@ void error() {
 }
 
 void A_shtrih() {
-    if (ch == '=') { // [cite: 39, 70, 112-115]
+    if (ch == '=') { 
         read_ch();
         A_shtrih();
     }
 }
 
 void A() {
-    if (ch == '=') { // [cite: 38, 67, 107-111]
+    if (ch == '=') { 
         read_ch();
         A_shtrih(); 
     } else {
@@ -36,7 +36,7 @@ void A() {
 }
 
 void B() {
-    if (ch == '1') { // Recursive branch: B -> 1B1 [cite: 37, 62, 85-93]
+    if (ch == '1') { 
         read_ch();
         B();
         if (ch == '1') {
@@ -44,7 +44,7 @@ void B() {
         } else {
             error();
         }
-    } else { // Base branch: B -> A1 [cite: 37, 62, 94-100]
+    } else { 
         A();
         if (ch == '1') {
             read_ch();
@@ -55,7 +55,7 @@ void B() {
 }
 
 void S() {
-    if (ch == '1') { // Start: S -> 1B [cite: 36, 59, 82-84]
+    if (ch == '1') { 
         read_ch();
         B();
     } else {
@@ -87,7 +87,7 @@ void syntax_analyzer(char* str) {
 char* input() {
     int length = BASE;
     char* buffer = malloc(sizeof(char) * length);
-    int c; // Using int for proper EOF handling
+    int c; 
     int i = 0;
     while ((c = getchar()) != '\n' && c != EOF) {
         if (i == length - 2) {
